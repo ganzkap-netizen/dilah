@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dilah 19th ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --sea-blue: #0077be;
+    --deep-ocean: #0e1a2b;
+    --soft-aqua: #80deea;
+    --glow-blue: rgba(0, 168, 204, 0.4);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    /* Background gradasi biru laut gelap ke terang */
+    background: 
+        radial-gradient(circle at 20% 20%, #1a3c5a 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, #004d61 0%, transparent 50%),
+        linear-gradient(180deg, #050a14, #0e1a2b);
+    font-family:'Segoe UI', Roboto, sans-serif;
+    color:#e0f7fa;
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+    position:fixed;
+    top:16px;
+    right:16px;
+    background:rgba(255,255,255,.1);
+    border:1px solid var(--soft-aqua);
+    border-radius:50%;
+    width:44px;
+    height:44px;
+    font-size:20px;
+    cursor:pointer;
+    z-index:999;
+    color:var(--soft-aqua);
+    backdrop-filter: blur(5px);
+}
+
+/* SCENE */
+.scene{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 1s ease;
+}
+.scene.active{opacity:1;pointer-events:auto}
+
+/* CARD */
+.card{
+    position:relative;
+    background: rgba(14, 26, 43, 0.8);
+    backdrop-filter:blur(25px);
+    padding:44px 48px;
+    border-radius:30px;
+    max-width:440px;
+    width: 90%;
+    text-align:center;
+    border: 1px solid rgba(128, 222, 234, 0.3);
+    animation: seaGlow 6s ease-in-out infinite;
+}
+
+@keyframes seaGlow{
+    0%,100%{box-shadow:0 0 20px rgba(0, 119, 190, 0.2);}
+    50%{box-shadow:0 0 40px rgba(0, 168, 204, 0.4);}
+}
+
+/* CARD DECOR */
+.card-decor{
+    position:absolute;
+    font-size:28px;
+    opacity:0.7;
+    pointer-events:none;
+    animation: decorFloat 5s ease-in-out infinite;
+}
+.card-decor.flower{ bottom:14px; left:18px; }
+.card-decor.doll{ bottom:14px; right:18px; }
+
+@keyframes decorFloat{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+    100%{transform:translateY(0)}
+}
+
+/* TEXT */
+h1{
+    color: var(--soft-aqua); 
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px var(--glow-blue);
+}
+p{
+    font-size:17px;
+    line-height:1.75;
+    white-space:pre-line;
+    color: #b2ebf2;
+}
+
+/* TYPEWRITER cursor */
+.typewriter::after{
+    content:"|";
+    margin-left:4px;
+    animation: blink 1s infinite;
+    color: var(--soft-aqua);
+}
+@keyframes blink{
+    0%,50%{opacity:1}
+    51%,100%{opacity:0}
+}
+
+/* BUTTON */
+.btn{
+    margin-top:26px;
+    padding:12px 28px;
+    border:none;
+    border-radius:26px;
+    background: linear-gradient(135deg, var(--sea-blue), var(--soft-aqua));
+    color:#050a14;
+    font-size:15px;
+    font-weight: bold;
+    cursor:pointer;
+    display:none;
+    transition: 0.3s;
+}
+.btn:hover{ transform:scale(1.06); box-shadow: 0 0 15px var(--glow-blue); }
+.btn.wa{ background: linear-gradient(135deg, #25D366, #a5ffd6); }
+
+/* BUBBLES (Replaces Star Drift) */
+.bubble{
+    position:absolute;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: rise var(--duration) infinite ease-in;
+}
+
+@keyframes rise {
+    0% { transform: translateY(110vh) scale(1); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* AUDIO POSITION BOTTOM */
+.audio-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    opacity: 0.4;
+    transition: 0.3s;
+}
+.audio-container:hover { opacity: 1; }
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" id="musicBtn">🔊</button>
+
+<div class="audio-container">
+    <audio id="bgMusic" loop controls>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<div class="scene active" id="s1">
+    <div class="card">
+        <span class="card-decor flower">🌊</span>
+        <span class="card-decor doll">✨</span>
+        <p id="t1"></p>
+        <button class="btn" id="b1" onclick="go(2)">Lanjut</button>
+    </div>
+</div>
+
+<div class="scene" id="s2">
+    <div class="card">
+        <span class="card-decor flower">🫧</span>
+        <span class="card-decor doll">🌊</span>
+        <p id="t2"></p>
+        <button class="btn" id="b2" onclick="go(3)">Iya..</button>
+    </div>
+</div>
+
+<div class="scene" id="s3"><div class="card"><span class="card-decor flower">🐚</span><p id="t3"></p><button class="btn" id="b3" onclick="go(4)">Siapa?</button></div></div>
+<div class="scene" id="s4"><div class="card"><span class="card-decor flower">🌊</span><h1>Dilah ✨</h1><p id="t4"></p><button class="btn" id="b4" onclick="go(5)">Hehe</button></div></div>
+<div class="scene" id="s5"><div class="card"><span class="card-decor flower">🫧</span><p id="t5"></p><button class="btn" id="b5" onclick="go(6)">Pelan-pelan</button></div></div>
+<div class="scene" id="s6"><div class="card"><span class="card-decor flower">🐚</span><p id="t6"></p><button class="btn" id="b6" onclick="go(7)">Iya</button></div></div>
+<div class="scene" id="s7"><div class="card"><span class="card-decor flower">🌊</span><p id="t7"></p><button class="btn" id="b7" onclick="go(8)">Aku paham</button></div></div>
+<div class="scene" id="s8"><div class="card"><span class="card-decor flower">🫧</span><p id="t8"></p><button class="btn" id="b8" onclick="go(9)">Lanjut</button></div></div>
+<div class="scene" id="s9"><div class="card"><span class="card-decor flower">🐚</span><p id="t9"></p><button class="btn" id="b9" onclick="go(10)">Oke</button></div></div>
+<div class="scene" id="s10"><div class="card"><span class="card-decor flower">🌊</span><p id="t10"></p><button class="btn" id="b10" onclick="go(11)">Siap</button></div></div>
+<div class="scene" id="s11"><div class="card"><span class="card-decor flower">🫧</span><p id="t11"></p><button class="btn" id="b11" onclick="go(12)">Aamiin</button></div></div>
+<div class="scene" id="s12"><div class="card"><span class="card-decor flower">🐚</span><p id="t12"></p><button class="btn" id="b12" onclick="go(13)">Terakhir</button></div></div>
+
+<div class="scene" id="s13">
+    <div class="card">
+        <span class="card-decor flower">🌊</span>
+        <span class="card-decor doll">✨</span>
+        <h1>Happy 18th Birthday, Dilah! 🌊</h1>
+        <p id="t13"></p>
+        <button class="btn wa" id="b13" onclick="replyWA()">Balas WhatsApp 💬</button>
+    </div>
+</div>
+
+<script>
+/* BUBBLES GENERATOR (Sea Theme) */
+function createBubbles() {
+    for(let i=0; i<40; i++){
+        const b = document.createElement("div");
+        b.className = "bubble";
+        const size = Math.random() * 15 + 5 + "px";
+        b.style.width = size;
+        b.style.height = size;
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.setProperty('--duration', (5 + Math.random() * 10) + "s");
+        b.style.bottom = "-20px";
+        document.body.appendChild(b);
+    }
+}
+createBubbles();
+
+/* TYPEWRITER SYSTEM */
+function typeText(el,text,btn){
+    el.innerHTML="";
+    el.classList.add("typewriter");
+    let i=0;
+    const typing=setInterval(()=>{
+        el.innerHTML+=text.charAt(i);
+        i++;
+        if(i>=text.length){
+            clearInterval(typing);
+            el.classList.remove("typewriter");
+            btn.style.display="inline-block";
+        }
+    },40);
+}
+
+/* MUSIC SYSTEM */
+const music=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+let playing=false;
+
+musicBtn.onclick=()=>{
+    if(playing){
+        music.pause();
+        musicBtn.innerText="🔊";
+    } else {
+        music.play();
+        musicBtn.innerText="🔈";
+    }
+    playing=!playing;
+};
+
+function go(n){
+    document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+    document.getElementById('s'+n).classList.add('active');
+    // Auto play music on first click if allowed
+    if(!playing){ music.play().then(() => { playing=true; musicBtn.innerText="🔈"; }).catch(() => {}); }
+    runScene(n);
+}
+
+const texts = {
+1:"Hei…\nSebentar ya.\nKalau hari terasa padat,\nanggap ini jeda kecil untuk berhenti sejenak.",
+2:"Hari ini tidak perlu diburu.\nTidak ada tuntutan.\nCukup tarik napas lebih pelan.",
+3:"Hari ini ada seseorang yang bertambah usia.\nSeseorang yang tetap berjalan,\nmeski tidak selalu mudah.",
+4:"Iya, kamu.\nDilah.\nHari ini tentang kamu\n—dan perjalananmu sejauh ini.",
+5:"Hari ini kamu genap 18 tahun.\nBukan cuma angka,\ntapi awal fase baru.",
+6:"Di usia ini,\nkamu tidak harus tahu semuanya.\nCukup jujur pada dirimu sendiri.",
+7:"Ada hari ringan, ada yang berat.\nTapi kamu tetap bertahan,\ndan terus mencoba.",
+8:"Itu bukan hal kecil.\nBertahan saja sudah hebat.",
+9:"Jadi tidak apa-apa berjalan pelan.\nYang penting,\nkamu tidak menyerah.",
+10:"Jalani dengan ritmemu sendiri.\nSetiap orang punya waktunya.",
+11:"Semoga kamu makin tenang,\nlebih percaya diri,\ndan berani memilih yang baik.",
+12:"Ingat ini:\nprosesmu sah.\nSemua butuh waktu—dan itu tidak apa-apa.",
+13:"Selamat ulang tahun ke-18, Dilah.\nSemoga tahun ini membawa lebih banyak hal baik\n—dan alasan untuk tersenyum.\n\n🌊✨"
+};
+
+function runScene(n){
+    const textEl = document.getElementById("t"+n);
+    const btnEl = document.getElementById("b"+n);
+    if(textEl && btnEl) {
+        typeText(textEl, texts[n], btnEl);
+    }
+}
+
+// Start first scene
+runScene(1);
+
+function replyWA(){
+    window.open(
+        "https://wa.me/6285878168235?text="+
+        encodeURIComponent("Aku sudah baca semuanya. Makasih ya, ini berarti banget! ✨🌊"),
+        "_blank"
+    );
+}
+</script>
+</body>
+</html>
